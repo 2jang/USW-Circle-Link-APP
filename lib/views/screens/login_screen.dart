@@ -8,6 +8,12 @@ import '../../views/widgets/rounded_rext_field.dart';
 import '../../views/widgets/text_font_widget.dart';
 import '../../viewmodels/login_view_model.dart';
 
+// 포트폴리오 데모 빌드에서만 값이 들어간다(--dart-define=DEMO_ACCOUNT=... --dart-define=DEMO_PASSWORD=...).
+// 값이 있으면 로그인 칸을 미리 채우고 안내 문구를 보인다. 없으면 원래 화면과 같다.
+const _demoAccount = String.fromEnvironment('DEMO_ACCOUNT');
+const _demoPassword = String.fromEnvironment('DEMO_PASSWORD');
+const _isDemoLogin = _demoAccount != '' && _demoPassword != '';
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
 
@@ -20,6 +26,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   TextEditingController passwordController = TextEditingController();
 
   bool passwordVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isDemoLogin) {
+      idController.text = _demoAccount;
+      passwordController.text = _demoPassword;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +114,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(
                 height: 10.0,
               ),
+              if (_isDemoLogin) ...[
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 12.0, vertical: 10.0),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF6E0),
+                    borderRadius: BorderRadius.circular(12.0),
+                    border: Border.all(color: const Color(0xFFFFC01D)),
+                  ),
+                  child: TextFontWidget.fontRegular(
+                    '데모 페이지라 아이디와 비밀번호를 미리 넣어 두었습니다.\n로그인 버튼만 누르면 바로 들어갈 수 있습니다.',
+                    fontSize: 12.0,
+                    color: const Color(0xFF6B4E00),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10.0,
+                ),
+              ],
               RoundedTextField(
                 textInputAction: TextInputAction.next,
                 textEditController: idController,

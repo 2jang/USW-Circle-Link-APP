@@ -4,10 +4,13 @@ import 'package:usw_circle_link/models/circle_detail_list_model.dart';
 import 'package:usw_circle_link/models/circle_list_model.dart';
 import 'package:usw_circle_link/models/notice_model.dart';
 
+// 서버 주소. 다른 서버로 빌드할 때는 --dart-define=API_HOST=... 를 준다(예: 포트폴리오 데모, tools/build-demo-web.sh).
+const _apiHost = String.fromEnvironment('API_HOST', defaultValue: 'api.donggurami.net');
+
 const servers = {
   'prod_server': {
     'protocol': 'https',
-    'host': 'api.donggurami.net',
+    'host': _apiHost,
     'port': '',
   },
   'test_server': {

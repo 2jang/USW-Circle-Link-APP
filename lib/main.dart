@@ -40,6 +40,9 @@ void onDidReceiveNotificationResponse(NotificationResponse details) {
   logger.d(details.payload);
 }
 
+// 오류 수집(Sentry). 데모 빌드(--dart-define=SENTRY_ENABLED=false)에서는 보내지 않는다.
+const _sentryEnabled = bool.fromEnvironment('SENTRY_ENABLED', defaultValue: true);
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Native Splash
@@ -63,7 +66,7 @@ void main() async {
   final container = ProviderContainer();
 
   runZonedGuarded(() async {
-    if (!kDebugMode) {
+    if (!kDebugMode && _sentryEnabled) {
       await SentryFlutter.init(
         (options) {
           options.dsn =
