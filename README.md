@@ -6,6 +6,7 @@
 
 **수원대학교 동아리 지원 플랫폼** — 동아리 탐색부터 지원서 제출, 합격 확인까지
 
+[![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fstatus.2jang.dev%2Fapi%2Fbadge%3Fid%3Ddonggurami-web%26label%3Dstatus%26up%3DOnline%26down%3DOffline%26colorUp%3D10b981%26colorDown%3Ddf484a&style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=065f46)](https://status.2jang.dev)  
 ![Version](https://img.shields.io/badge/version-1.0.11%2B27-blue)
 ![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)
 ![Dart SDK](https://img.shields.io/badge/Dart%20SDK-%3E%3D3.2.2%20%3C4.0.0-0175C2?logo=dart&logoColor=white)
