@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../viewmodels/event_certificate_view_model.dart';
 import 'text_font_widget.dart';
 
+const _demoEventCode = String.fromEnvironment('DEMO_EVENT_CODE');
+
 class CircleCertificateDialog extends ConsumerStatefulWidget {
   const CircleCertificateDialog({super.key});
 
@@ -20,6 +22,9 @@ class _CircleCertificateDialogState
   @override
   void initState() {
     super.initState();
+    if (_demoEventCode.isNotEmpty) {
+      _textController.text = _demoEventCode;
+    }
   }
 
   @override
@@ -137,6 +142,22 @@ class _CircleCertificateDialogState
               ),
             ),
           ),
+          if (_demoEventCode.isNotEmpty &&
+              error == null &&
+              isSuccess != true) ...[
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: TextFontWidget.fontRegular(
+                '데모용 인증코드($_demoEventCode)를 미리 넣어 두었습니다.',
+                textAlign: TextAlign.center,
+                color: const Color(0xFFC8C8D0),
+                fontSize: 12,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
           if (error != null || isSuccess == true) ...[
             const SizedBox(height: 8),
             Padding(

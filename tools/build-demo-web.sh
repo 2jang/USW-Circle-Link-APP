@@ -16,6 +16,8 @@ FLUTTER_VERSION="${FLUTTER_VERSION:-3.35.7}"   # 원래 배포(2025-11)와 같�
 API_HOST="${API_HOST:-donggurami-api.2jang.dev}"
 DEMO_ACCOUNT="${DEMO_ACCOUNT:-user0241}"
 DEMO_PASSWORD="${DEMO_PASSWORD:-demo1234!}"
+EVENT_ENABLED="${EVENT_ENABLED:-true}"
+DEMO_EVENT_CODE="${DEMO_EVENT_CODE:-1030}"
 
 if ! command -v flutter >/dev/null 2>&1; then
   FLUTTER_HOME="${FLUTTER_HOME:-$HOME/flutter-$FLUTTER_VERSION}"
@@ -32,6 +34,8 @@ flutter build web --release \
   --dart-define=API_HOST="$API_HOST" \
   --dart-define=DEMO_ACCOUNT="$DEMO_ACCOUNT" \
   --dart-define=DEMO_PASSWORD="$DEMO_PASSWORD" \
+  --dart-define=EVENT_ENABLED="$EVENT_ENABLED" \
+  --dart-define=DEMO_EVENT_CODE="$DEMO_EVENT_CODE" \
   --dart-define=SENTRY_ENABLED=false \
   --dart-define=ANALYTICS_ENABLED=false
 

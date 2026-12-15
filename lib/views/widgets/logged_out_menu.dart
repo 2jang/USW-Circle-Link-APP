@@ -10,6 +10,9 @@ import 'package:usw_circle_link/views/widgets/text_font_widget.dart';
 import 'drawer_event_item.dart';
 import 'drawer_item.dart';
 
+const _eventEnabled =
+    bool.fromEnvironment('EVENT_ENABLED', defaultValue: true);
+
 class LoggedOutMenu extends ConsumerWidget {
   const LoggedOutMenu({Key? key}) : super(key: key);
 
@@ -97,12 +100,11 @@ class LoggedOutMenu extends ConsumerWidget {
                   },
                   trailingIcon: MainIcons.ic_chevron_right, // 추가된 부분
                 ),
-                /**
-                buildDrawerEventItem(
-                  title: '동아리의 밤 입장하기',
-                  onTap: () => context.go('/login'),
-                ),
-                 */
+                if (_eventEnabled)
+                  buildDrawerEventItem(
+                    title: '동아리의 밤 입장하기',
+                    onTap: () => context.go('/login'),
+                  ),
               ],
             ),
           ),

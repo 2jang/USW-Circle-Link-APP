@@ -16,6 +16,9 @@ import '../../viewmodels/event_certificate_view_model.dart';
 import 'drawer_event_item.dart';
 import 'drawer_item.dart';
 
+const _eventEnabled =
+    bool.fromEnvironment('EVENT_ENABLED', defaultValue: true);
+
 class LoggedInMenu extends ConsumerStatefulWidget {
   const LoggedInMenu({
     Key? key,
@@ -175,16 +178,15 @@ class _LoggedInMenuState extends ConsumerState<LoggedInMenu> {
                   },
                   trailingIcon: MainIcons.ic_chevron_right, // 추가된 부분
                 ),
-                /**
-                buildDrawerEventItem(
-                  title: '동아리의 밤 입장하기',
-                  onTap: () async {
-                    await ref
-                        .read(eventCertificateViewModelProvider.notifier)
-                        .getStatus();
-                  },
-                ),
-                */
+                if (_eventEnabled)
+                  buildDrawerEventItem(
+                    title: '동아리의 밤 입장하기',
+                    onTap: () async {
+                      await ref
+                          .read(eventCertificateViewModelProvider.notifier)
+                          .getStatus();
+                    },
+                  ),
               ],
             ),
           ),

@@ -163,7 +163,7 @@ flowchart LR
 개인 포트폴리오용 데모는 Cloudflare Pages가 이 브랜치를 빌드해 올립니다. 서버는 개인 홈서버의 `donggurami-api.2jang.dev`([2jang/USW-Circle-Link-Server](https://github.com/2jang/USW-Circle-Link-Server))이고, DB는 개인정보를 가짜 값으로 바꾼 데모용입니다.
 
 - 빌드 명령 `bash tools/build-demo-web.sh`, 출력 디렉터리 `build/web` (Flutter 3.35.7)
-- 빌드할 때 값을 줘서(`--dart-define`) 서버 주소를 바꾸고, 로그인 칸에 데모 계정을 미리 넣고, 오류 수집(Sentry)과 사용 통계(Firebase Analytics)를 끕니다. 값을 주지 않은 빌드는 원래와 같습니다.
+- 빌드할 때 값을 줘서(`--dart-define`) 서버 주소를 바꾸고, 로그인 칸에 데모 계정을 미리 넣고, '동아리의 밤 입장하기' 메뉴와 데모 인증코드를 켜며, 오류 수집(Sentry)과 사용 통계(Firebase Analytics)를 끕니다.
 - 데모 데이터는 홈서버에서 매일 새벽 4시에 처음 상태로 되돌립니다.
 
 ## ⚠️ 알려진 제약 (Known Issues)
